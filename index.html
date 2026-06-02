@@ -1,0 +1,1284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Do Your Choice 🎡</title>
+    <link href="https://fonts.googleapis.com/css2?family=ZCOOL+XiaoWei&display=swap" rel="stylesheet">
+    <style>
+        /* ============ CSS 变量 & 主题系统 ============ */
+        :root {
+            --bg: #FFF5F5;
+            --bg2: #FFE8E8;
+            --card-bg: #FFFFFF;
+            --text: #5D4E4E;
+            --text-light: #8B7B7B;
+            --accent: #FF8BA7;
+            --accent2: #FFB3BA;
+            --btn-bg: #FF8BA7;
+            --btn-text: #FFF;
+            --btn-hover: #FF7099;
+            --input-bg: #FFF;
+            --input-border: #FFD4D4;
+            --shadow: 0 4px 15px rgba(255, 139, 167, 0.2);
+            --radius: 20px;
+            --font: 'ZCOOL XiaoWei', 'PingFang SC', 'Microsoft YaHei', serif;
+            --wheel-border: #FFD4D4;
+            --pointer-color: #FF6B8A;
+            --option-bg: #FFF0F3;
+            --option-hover: #FFE4E8;
+            --divider: #FFE8E8;
+            --tag-bg: #FFF0F3;
+            /* 默认糖果主题色板 */
+            --palette-0: #FFB3BA;
+            --palette-1: #FFDFBA;
+            --palette-2: #FFFFBA;
+            --palette-3: #BAFFC9;
+            --palette-4: #BAE1FF;
+            --palette-5: #E8BAFF;
+        }
+
+        /* 🍬 糖果主题（默认） */
+        [data-theme="candy"] {
+            --bg: #FFF5F5; --bg2: #FFE8E8; --card-bg: #FFFFFF;
+            --text: #5D4E4E; --text-light: #8B7B7B;
+            --accent: #FF8BA7; --accent2: #FFB3BA;
+            --btn-bg: #FF8BA7; --btn-hover: #FF7099;
+            --input-border: #FFD4D4; --shadow: 0 4px 15px rgba(255,139,167,0.2);
+            --wheel-border: #FFD4D4; --pointer-color: #FF6B8A;
+            --option-bg: #FFF0F3; --option-hover: #FFE4E8;
+            --divider: #FFE8E8; --tag-bg: #FFF0F3;
+            --palette-0: #FFB3BA; --palette-1: #FFDFBA;
+            --palette-2: #FFFFBA; --palette-3: #BAFFC9;
+            --palette-4: #BAE1FF; --palette-5: #E8BAFF;
+        }
+
+        /* 🧈 奶油黄主题 */
+        [data-theme="cream"] {
+            --bg: #FFFDF5; --bg2: #FFF8E0; --card-bg: #FFFFFF;
+            --text: #6B5D3E; --text-light: #9B8D6E;
+            --accent: #F0C060; --accent2: #FFDBA4;
+            --btn-bg: #F0C060; --btn-hover: #E0B050;
+            --input-border: #FFECC8; --shadow: 0 4px 15px rgba(240,192,96,0.2);
+            --wheel-border: #FFECC8; --pointer-color: #E8A830;
+            --option-bg: #FFF8E7; --option-hover: #FFECC8;
+            --divider: #FFF0D0; --tag-bg: #FFF8E7;
+            --palette-0: #FFF8E7; --palette-1: #FFECC8;
+            --palette-2: #FFDBA4; --palette-3: #FFC6A4;
+            --palette-4: #FFE4B5; --palette-5: #FFF0C8;
+        }
+
+        /* 🌸 马卡龙主题 */
+        [data-theme="macaron"] {
+            --bg: #FBF5FC; --bg2: #F3E8F5; --card-bg: #FFFFFF;
+            --text: #5D4E6B; --text-light: #8B7B99;
+            --accent: #C9A0DC; --accent2: #D4B8E8;
+            --btn-bg: #C9A0DC; --btn-hover: #B890CC;
+            --input-border: #E8D1F0; --shadow: 0 4px 15px rgba(201,160,220,0.2);
+            --wheel-border: #E8D1F0; --pointer-color: #B070D0;
+            --option-bg: #F8F0FB; --option-hover: #F0E0F5;
+            --divider: #F0E0F5; --tag-bg: #F8F0FB;
+            --palette-0: #F8C8DC; --palette-1: #C9E4DE;
+            --palette-2: #C9DDF0; --palette-3: #F8E8C8;
+            --palette-4: #E8D1F0; --palette-5: #D4F0C8;
+        }
+
+        /* 🍵 抹茶绿主题 */
+        [data-theme="matcha"] {
+            --bg: #F6FAF5; --bg2: #E8F2E5; --card-bg: #FFFFFF;
+            --text: #4E5D4E; --text-light: #7B8B7B;
+            --accent: #7BA878; --accent2: #A3C8A0;
+            --btn-bg: #7BA878; --btn-hover: #6B9868;
+            --input-border: #C8E0C8; --shadow: 0 4px 15px rgba(123,168,120,0.2);
+            --wheel-border: #C8E0C8; --pointer-color: #5D8858;
+            --option-bg: #F0F8EF; --option-hover: #E0F0DD;
+            --divider: #E0F0DD; --tag-bg: #F0F8EF;
+            --palette-0: #E8F5E9; --palette-1: #C8E6C9;
+            --palette-2: #DCE8C8; --palette-3: #E0F0D8;
+            --palette-4: #F1F8E4; --palette-5: #DFECD5;
+        }
+
+        /* ============ 基础样式 ============ */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font);
+            background: linear-gradient(135deg, var(--bg) 0%, var(--bg2) 50%, var(--bg) 100%);
+            background-attachment: fixed;
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            padding: 15px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* ============ 贴纸装饰 ============ */
+        .sticker {
+            position: fixed;
+            font-size: 28px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.7;
+            animation-timing-function: ease-in-out;
+            animation-iteration-count: infinite;
+        }
+        .sticker.s1 { top: 8%; left: 5%;  animation: floatA 3.5s infinite; font-size: 30px; }
+        .sticker.s2 { top: 12%; right: 5%; animation: floatB 4s infinite; font-size: 24px; }
+        .sticker.s3 { bottom: 20%; left: 4%; animation: floatC 3.8s infinite; font-size: 26px; }
+        .sticker.s4 { bottom: 15%; right: 4%; animation: floatA 4.2s infinite; font-size: 32px; }
+        .sticker.s5 { top: 30%; left: 3%; animation: floatB 3.2s infinite; font-size: 22px; }
+        .sticker.s6 { top: 35%; right: 3%; animation: floatC 3.6s infinite; font-size: 28px; }
+        @media (max-width: 600px) {
+            .sticker { font-size: 20px; }
+            .sticker.s1 { top: 5%; left: 3%; font-size: 22px; }
+            .sticker.s2 { top: 8%; right: 3%; font-size: 18px; }
+            .sticker.s3 { bottom: 25%; left: 3%; font-size: 20px; }
+            .sticker.s4 { bottom: 20%; right: 3%; font-size: 24px; }
+            .sticker.s5, .sticker.s6 { display: none; }
+        }
+
+        @keyframes floatA {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(8deg); }
+        }
+        @keyframes floatB {
+            0%,100% { transform: translateY(0) rotate(0deg) scale(1); }
+            30% { transform: translateY(-12px) rotate(-6deg) scale(1.1); }
+            70% { transform: translateY(-20px) rotate(3deg) scale(0.95); }
+        }
+        @keyframes floatC {
+            0%,100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-18px) rotate(-5deg); }
+        }
+
+        /* ============ 主容器 ============ */
+        .main-container {
+            position: relative;
+            z-index: 1;
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            padding-bottom: 30px;
+        }
+
+        /* ============ 标题 ============ */
+        .title-area {
+            text-align: center;
+            margin-top: 10px;
+        }
+        .title-area h1 {
+            font-size: 2.2em;
+            color: var(--accent);
+            text-shadow: 2px 2px 0px var(--bg2);
+            letter-spacing: 2px;
+            line-height: 1.3;
+        }
+        .title-area h1 .icon {
+            display: inline-block;
+            animation: bounceIcon 0.6s ease-in-out infinite alternate;
+        }
+        @keyframes bounceIcon {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-8px); }
+        }
+
+        /* ============ 可变文案 ============ */
+        .message-box {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 10px 24px;
+            box-shadow: var(--shadow);
+            text-align: center;
+            font-size: 1.05em;
+            color: var(--text-light);
+            min-height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.3s, transform 0.3s;
+            border: 2px dashed var(--divider);
+        }
+        .message-box.fade {
+            opacity: 0;
+            transform: translateY(-5px);
+        }
+
+        /* ============ 转盘容器 ============ */
+        .wheel-wrapper {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            aspect-ratio: 1;
+        }
+        .wheel-wrapper canvas {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+        /* 指针（绘制在 canvas 上，这里做容器标记） */
+        .wheel-pointer-label {
+            position: absolute;
+            top: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 32px;
+            z-index: 2;
+            pointer-events: none;
+            filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+            transition: transform 0.2s;
+        }
+        .wheel-pointer-label.active {
+            animation: pointerPulse 0.3s ease-in-out infinite alternate;
+        }
+        @keyframes pointerPulse {
+            0% { transform: translateX(-50%) scale(1); }
+            100% { transform: translateX(-50%) scale(1.15); }
+        }
+
+        /* ============ 按钮 ============ */
+        .btn-spin {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 14px 50px;
+            font-size: 1.3em;
+            font-family: var(--font);
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.12);
+            transition: all 0.25s;
+            letter-spacing: 3px;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-spin:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.18);
+            background: var(--btn-hover);
+        }
+        .btn-spin:active:not(:disabled) {
+            transform: translateY(0);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .btn-spin:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            animation: btnWaiting 1s ease-in-out infinite;
+        }
+        @keyframes btnWaiting {
+            0%,100% { transform: scale(1); }
+            50% { transform: scale(0.96); }
+        }
+
+        /* ============ 选项管理区 ============ */
+        .options-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 18px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+        .input-row {
+            display: flex;
+            gap: 10px;
+        }
+        .input-row input {
+            flex: 1;
+            padding: 12px 16px;
+            border: 2px solid var(--input-border);
+            border-radius: 50px;
+            font-size: 1em;
+            font-family: var(--font);
+            background: var(--input-bg);
+            color: var(--text);
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .input-row input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--bg2);
+        }
+        .btn-add {
+            background: var(--accent);
+            color: #FFF;
+            border: none;
+            padding: 12px 22px;
+            border-radius: 50px;
+            font-size: 1em;
+            font-family: var(--font);
+            cursor: pointer;
+            white-space: nowrap;
+            transition: all 0.2s;
+        }
+        .btn-add:hover {
+            filter: brightness(1.08);
+            transform: scale(1.03);
+        }
+        .options-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 14px;
+            min-height: 30px;
+        }
+        .option-tag {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--option-bg);
+            padding: 8px 14px;
+            border-radius: 50px;
+            font-size: 0.95em;
+            transition: all 0.2s;
+            animation: tagIn 0.3s ease-out;
+        }
+        @keyframes tagIn {
+            0% { transform: scale(0); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .option-tag .del-btn {
+            cursor: pointer;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: none;
+            background: var(--accent2);
+            color: #FFF;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+            line-height: 1;
+        }
+        .option-tag .del-btn:hover {
+            background: #FF6B8A;
+            transform: scale(1.15);
+        }
+        .options-footer {
+            margin-top: 12px;
+            text-align: center;
+            border-top: 1px dashed var(--divider);
+            padding-top: 10px;
+        }
+        .btn-reset {
+            background: none;
+            border: 2px dashed var(--accent2);
+            color: var(--text-light);
+            font-family: var(--font);
+            font-size: 0.9em;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.25s;
+        }
+        .btn-reset:hover {
+            background: var(--option-bg);
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-1px);
+            box-shadow: var(--shadow);
+        }
+        .empty-hint {
+            color: var(--text-light);
+            font-size: 0.9em;
+            text-align: center;
+            width: 100%;
+            padding: 8px;
+        }
+
+        /* ============ 主题选择器 ============ */
+        .theme-section {
+            width: 100%;
+            text-align: center;
+        }
+        .theme-section .label {
+            font-size: 0.9em;
+            color: var(--text-light);
+            margin-bottom: 10px;
+        }
+        .theme-options {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        .theme-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            font-family: var(--font);
+            font-size: 0.85em;
+            color: var(--text);
+            padding: 8px;
+            border-radius: 16px;
+            transition: all 0.2s;
+        }
+        .theme-btn:hover { transform: translateY(-2px); }
+        .theme-btn.active {
+            background: var(--option-bg);
+            box-shadow: 0 0 0 2px var(--accent);
+        }
+        .theme-swatch {
+            display: flex;
+            gap: 3px;
+            padding: 2px;
+        }
+        .theme-swatch span {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            display: block;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+        }
+
+        /* ============ 历史记录 ============ */
+        .history-card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 14px 18px;
+            width: 100%;
+            box-shadow: var(--shadow);
+        }
+        .history-card h3 {
+            font-size: 1em;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        .history-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            justify-content: center;
+        }
+        .history-item {
+            background: var(--tag-bg);
+            padding: 5px 12px;
+            border-radius: 50px;
+            font-size: 0.85em;
+            color: var(--text);
+            animation: tagIn 0.3s ease-out;
+        }
+        .history-empty {
+            color: var(--text-light);
+            font-size: 0.85em;
+        }
+        .btn-clear-history {
+            background: none;
+            border: 1px solid var(--divider);
+            color: var(--text-light);
+            font-family: var(--font);
+            font-size: 0.8em;
+            padding: 4px 12px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 8px;
+            transition: all 0.2s;
+        }
+        .btn-clear-history:hover {
+            background: var(--bg2);
+        }
+
+        /* ============ 结果弹窗 ============ */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0,0,0,0.35);
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: fadeIn 0.25s ease-out;
+        }
+        @keyframes fadeIn {
+            0% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+        .modal-dialog {
+            background: var(--card-bg);
+            border-radius: 25px;
+            padding: 30px 24px;
+            text-align: center;
+            max-width: 340px;
+            width: 90%;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+            animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .modal-dialog .result-emoji {
+            font-size: 60px;
+            animation: bounceIcon 0.5s ease-in-out infinite alternate;
+        }
+        .modal-dialog .result-text {
+            font-size: 1.6em;
+            color: var(--accent);
+            margin: 8px 0;
+            font-weight: bold;
+        }
+        .modal-dialog .result-label {
+            font-size: 0.95em;
+            color: var(--text-light);
+            margin-bottom: 16px;
+        }
+        .btn-close-modal {
+            background: var(--btn-bg);
+            color: var(--btn-text);
+            border: none;
+            padding: 10px 32px;
+            font-size: 1em;
+            font-family: var(--font);
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-close-modal:hover { filter: brightness(1.08); }
+
+        /* ============ 撒花/彩带 ============ */
+        .confetti {
+            position: fixed;
+            z-index: 150;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+        @keyframes confettiFall {
+            0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg) scale(0.3); opacity: 0; }
+        }
+
+        /* ============ 响应式 ============ */
+        @media (min-width: 600px) {
+            body { padding: 25px; }
+            .main-container { gap: 20px; }
+            .title-area h1 { font-size: 2.6em; }
+            .btn-spin { font-size: 1.5em; padding: 16px 60px; }
+            .sticker { font-size: 36px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 贴纸装饰 -->
+    <span class="sticker s1">🌟</span>
+    <span class="sticker s2">🌸</span>
+    <span class="sticker s3">💫</span>
+    <span class="sticker s4">🎀</span>
+    <span class="sticker s5">🧸</span>
+    <span class="sticker s6">🍀</span>
+
+    <!-- 主容器 -->
+    <div class="main-container">
+        <!-- 标题 -->
+        <div class="title-area">
+            <h1><span class="icon">🎡</span> Do Your Choice</h1>
+        </div>
+
+        <!-- 可变文案 -->
+        <div class="message-box" id="messageBox">哎呀，又不知道怎么选了……</div>
+
+        <!-- 转盘 -->
+        <div class="wheel-wrapper" id="wheelWrapper">
+            <canvas id="wheelCanvas"></canvas>
+        </div>
+
+        <!-- 转一转按钮 -->
+        <button class="btn-spin" id="btnSpin" disabled>🎯 转 一 转 ！</button>
+
+        <!-- 选项管理 -->
+        <div class="options-card">
+            <div class="input-row">
+                <input type="text" id="optionInput" placeholder="输入你想纠结的选项…" maxlength="20">
+                <button class="btn-add" id="btnAdd">➕ 添加</button>
+            </div>
+            <div class="options-list" id="optionsList">
+                <span class="empty-hint">👆 在上面输入你的选项吧~</span>
+            </div>
+            <div class="options-footer" id="optionsFooter" style="display:none">
+                <button class="btn-reset" id="btnReset">🔄 开启新转盘</button>
+            </div>
+        </div>
+
+        <!-- 主题选择 -->
+        <div class="theme-section">
+            <div class="label">🎨 换一个心情配色</div>
+            <div class="theme-options" id="themeOptions">
+                <!-- JS 动态生成 -->
+            </div>
+        </div>
+
+        <!-- 历史记录 -->
+        <div class="history-card">
+            <h3>📝 最近的选择结果</h3>
+            <div class="history-list" id="historyList">
+                <span class="history-empty">还没有转过呢~</span>
+            </div>
+            <div style="text-align:center">
+                <button class="btn-clear-history" id="btnClearHistory" style="display:none">清空记录</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 结果弹窗（隐藏） -->
+    <div class="modal-overlay" id="modalOverlay" style="display:none">
+        <div class="modal-dialog">
+            <div class="result-emoji">🎉</div>
+            <div class="result-label">命运的指引是……</div>
+            <div class="result-text" id="resultText"></div>
+            <button class="btn-close-modal" id="btnCloseModal">知道啦 ✨</button>
+        </div>
+    </div>
+
+    <script>
+    (function() {
+        // ============ 常量 ============
+        const STORAGE_KEY_OPTIONS = 'doyourchoice_options';
+        const STORAGE_KEY_THEME = 'doyourchoice_theme';
+        const STORAGE_KEY_HISTORY = 'doyourchoice_history';
+        const MAX_HISTORY = 10;
+        const MAX_OPTIONS = 20;
+        const MIN_SPIN_DURATION = 4000; // 最少转 4 秒
+        const MAX_SPIN_DURATION = 6000;
+
+        // ============ 主题配置 ============
+        const THEMES = {
+            candy: {
+                name: '🍬 糖果',
+                swatch: ['#FFB3BA', '#FFDFBA', '#FFFFBA', '#BAFFC9', '#BAE1FF', '#E8BAFF']
+            },
+            cream: {
+                name: '🧈 奶油黄',
+                swatch: ['#FFF8E7', '#FFECC8', '#FFDBA4', '#FFC6A4', '#FFE4B5', '#FFF0C8']
+            },
+            macaron: {
+                name: '🌸 马卡龙',
+                swatch: ['#F8C8DC', '#C9E4DE', '#C9DDF0', '#F8E8C8', '#E8D1F0', '#D4F0C8']
+            },
+            matcha: {
+                name: '🍵 抹茶绿',
+                swatch: ['#E8F5E9', '#C8E6C9', '#DCE8C8', '#E0F0D8', '#F1F8E4', '#DFECD5']
+            }
+        };
+
+        // ============ 可变文案 ============
+        const MESSAGES = {
+            idle: '哎呀，又不知道怎么选了……',
+            typing: '嗯嗯，这个选项听起来不错~',
+            added: '又多了一个纠结的理由！',
+            deleted: '这个选项被踢出群聊啦！',
+            too_few: '再多加几个吧，两个怎么够选呢！',
+            ready: '准备好啦，来转一转吧~',
+            spinning: '命运正在加载中……✨',
+            result: '就决定是你了！相信命运的指引~ 🎉',
+            empty: '先告诉我你在纠结什么吧~'
+        };
+
+        // ============ DOM 元素 ============
+        const $messageBox = document.getElementById('messageBox');
+        const $canvas = document.getElementById('wheelCanvas');
+        const $btnSpin = document.getElementById('btnSpin');
+        const $optionInput = document.getElementById('optionInput');
+        const $btnAdd = document.getElementById('btnAdd');
+        const $optionsList = document.getElementById('optionsList');
+        const $themeOptions = document.getElementById('themeOptions');
+        const $historyList = document.getElementById('historyList');
+        const $btnClearHistory = document.getElementById('btnClearHistory');
+        const $btnReset = document.getElementById('btnReset');
+        const $optionsFooter = document.getElementById('optionsFooter');
+        const $modalOverlay = document.getElementById('modalOverlay');
+        const $resultText = document.getElementById('resultText');
+        const $btnCloseModal = document.getElementById('btnCloseModal');
+        const $wheelWrapper = document.getElementById('wheelWrapper');
+
+        const ctx = $canvas.getContext('2d');
+
+        // ============ 状态 ============
+        let options = [];            // 选项列表
+        let currentTheme = 'candy'; // 当前主题
+        let history = [];           // 历史记录
+        let isSpinning = false;     // 是否正在旋转
+        let currentRotation = 0;    // 当前旋转角度（弧度）
+        let animationId = null;     // requestAnimationFrame ID
+        let lastTickSector = -1;    // 上一个触发 tick 的扇区
+
+        // ============ 音效系统 ============
+        let audioCtx = null;
+        function getAudioCtx() {
+            if (!audioCtx) {
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioCtx;
+        }
+        function playBeep(freq, duration, type = 'sine', vol = 0.15) {
+            try {
+                const ctx = getAudioCtx();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.type = type;
+                osc.frequency.setValueAtTime(freq, ctx.currentTime);
+                gain.gain.setValueAtTime(vol, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.start(ctx.currentTime);
+                osc.stop(ctx.currentTime + duration);
+            } catch(e) { /* 静默处理 */ }
+        }
+        function soundTick() { playBeep(800, 0.08, 'sine', 0.08); }
+        function soundStart() { playBeep(600, 0.15, 'triangle', 0.12); setTimeout(() => playBeep(900, 0.1, 'triangle', 0.1), 100); }
+        function soundResult() {
+            playBeep(523, 0.15, 'triangle', 0.12);
+            setTimeout(() => playBeep(659, 0.12, 'triangle', 0.1), 120);
+            setTimeout(() => playBeep(784, 0.2, 'triangle', 0.14), 240);
+        }
+
+        // ============ localStorage 操作 ============
+        function saveOptions() { localStorage.setItem(STORAGE_KEY_OPTIONS, JSON.stringify(options)); }
+        function loadOptions() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_OPTIONS);
+                return raw ? JSON.parse(raw) : [];
+            } catch(e) { return []; }
+        }
+        function saveTheme() { localStorage.setItem(STORAGE_KEY_THEME, currentTheme); }
+        function loadTheme() { return localStorage.getItem(STORAGE_KEY_THEME) || 'candy'; }
+        function saveHistory() { localStorage.setItem(STORAGE_KEY_HISTORY, JSON.stringify(history)); }
+        function loadHistory() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY_HISTORY);
+                return raw ? JSON.parse(raw) : [];
+            } catch(e) { return []; }
+        }
+
+        // ============ 文案切换 ============
+        function setMessage(key) {
+            const msg = MESSAGES[key] || MESSAGES.idle;
+            $messageBox.classList.add('fade');
+            setTimeout(() => {
+                $messageBox.textContent = msg;
+                $messageBox.classList.remove('fade');
+            }, 200);
+        }
+
+        // ============ 主题切换 ============
+        function applyTheme(theme) {
+            currentTheme = theme;
+            document.documentElement.setAttribute('data-theme', theme);
+            saveTheme();
+            renderThemeButtons();
+            if (!isSpinning) drawWheel();
+        }
+        function renderThemeButtons() {
+            $themeOptions.innerHTML = '';
+            Object.entries(THEMES).forEach(([key, t]) => {
+                const btn = document.createElement('button');
+                btn.className = 'theme-btn' + (key === currentTheme ? ' active' : '');
+                btn.innerHTML = `
+                    <div class="theme-swatch">
+                        ${t.swatch.slice(0, 6).map(c => `<span style="background:${c}"></span>`).join('')}
+                    </div>
+                    <span>${t.name}</span>
+                `;
+                btn.addEventListener('click', () => applyTheme(key));
+                $themeOptions.appendChild(btn);
+            });
+        }
+
+        // ============ 选项管理 ============
+        function renderOptions() {
+            $optionsList.innerHTML = '';
+            if (options.length === 0) {
+                $optionsList.innerHTML = '<span class="empty-hint">👆 在上面输入你的选项吧~</span>';
+                $optionsFooter.style.display = 'none';
+            } else {
+                options.forEach((opt, idx) => {
+                    const tag = document.createElement('span');
+                    tag.className = 'option-tag';
+                    tag.innerHTML = `${opt} <button class="del-btn" data-idx="${idx}">✕</button>`;
+                    tag.querySelector('.del-btn').addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        removeOption(idx);
+                    });
+                    $optionsList.appendChild(tag);
+                });
+                $optionsFooter.style.display = 'block';
+            }
+            updateSpinButton();
+        }
+
+        function addOption(text) {
+            const trimmed = text.trim();
+            if (!trimmed) return;
+            if (options.length >= MAX_OPTIONS) {
+                setMessage('too_few'); // 复用
+                $messageBox.textContent = '选项太多啦，最多' + MAX_OPTIONS + '个哦~';
+                setTimeout(() => setMessage(options.length >= 2 ? 'ready' : 'too_few'), 1500);
+                return;
+            }
+            if (options.includes(trimmed)) {
+                $messageBox.textContent = '这个选项已经存在了哟~';
+                setTimeout(() => setMessage(options.length >= 2 ? 'ready' : 'too_few'), 1500);
+                return;
+            }
+            options.push(trimmed);
+            saveOptions();
+            renderOptions();
+            if (!isSpinning) drawWheel();
+            setMessage('added');
+            setTimeout(() => setMessage(options.length >= 2 ? 'ready' : 'too_few'), 1800);
+        }
+
+        function removeOption(idx) {
+            options.splice(idx, 1);
+            saveOptions();
+            renderOptions();
+            if (!isSpinning) drawWheel();
+            setMessage('deleted');
+            const nextKey = options.length >= 2 ? 'ready' : (options.length === 0 ? 'empty' : 'too_few');
+            setTimeout(() => setMessage(nextKey), 1800);
+        }
+
+        function resetAllOptions() {
+            if (options.length === 0) return;
+            if (!confirm('确定要清空所有选项，开启一个全新的转盘吗？🔄')) return;
+            options = [];
+            saveOptions();
+            renderOptions();
+            if (!isSpinning) drawWheel();
+            setMessage('empty');
+            $btnSpin.disabled = true;
+            $btnSpin.textContent = '🎯 转 一 转 ！';
+        }
+
+        function updateSpinButton() {
+            const ok = options.length >= 2;
+            $btnSpin.disabled = !ok || isSpinning;
+            if (!ok && options.length > 0) {
+                setMessage('too_few');
+            } else if (ok && !isSpinning) {
+                setMessage('ready');
+            } else if (options.length === 0) {
+                setMessage('empty');
+            }
+        }
+
+        // ============ Canvas 转盘绘制 ============
+        function getPalette() {
+            const p = [];
+            for (let i = 0; i < 6; i++) {
+                const cssVar = `--palette-${i}`;
+                p.push(getComputedStyle(document.documentElement).getPropertyValue(cssVar).trim());
+            }
+            return p;
+        }
+
+        function resizeCanvas() {
+            const wrapperWidth = $wheelWrapper.clientWidth;
+            const size = Math.min(wrapperWidth, 400);
+            const dpr = window.devicePixelRatio || 1;
+            $canvas.width = size * dpr;
+            $canvas.height = size * dpr;
+            $canvas.style.width = size + 'px';
+            $canvas.style.height = size + 'px';
+            ctx.setTransform(1, 0, 0, 1, 0, 0); // reset
+            ctx.scale(dpr, dpr);
+            return size;
+        }
+
+        function drawWheel() {
+            const size = resizeCanvas();
+            const cx = size / 2;
+            const cy = size / 2;
+            const radius = size / 2 - 12;
+            const palette = getPalette();
+            const n = options.length;
+
+            ctx.clearRect(0, 0, size, size);
+
+            // --- 转盘外圈装饰 ---
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 5, 0, Math.PI * 2);
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--wheel-border').trim();
+            ctx.lineWidth = 6;
+            ctx.stroke();
+            ctx.restore();
+
+            // 外圈虚线装饰
+            ctx.save();
+            ctx.beginPath();
+            ctx.arc(cx, cy, radius + 9, 0, Math.PI * 2);
+            ctx.setLineDash([6, 8]);
+            ctx.strokeStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim();
+            ctx.lineWidth = 2;
+            ctx.stroke();
+            ctx.setLineDash([]);
+            ctx.restore();
+
+            if (n === 0) {
+                // 没有选项时画一个可爱的空圆
+                const grad = ctx.createRadialGradient(cx - radius*0.3, cy - radius*0.3, radius*0.1, cx, cy, radius);
+                grad.addColorStop(0, '#FFF');
+                grad.addColorStop(0.6, getComputedStyle(document.documentElement).getPropertyValue('--bg2').trim());
+                grad.addColorStop(1, getComputedStyle(document.documentElement).getPropertyValue('--option-bg').trim());
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fillStyle = grad;
+                ctx.fill();
+                // 可爱文字
+                ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--text-light').trim();
+                ctx.font = `bold ${Math.floor(size * 0.06)}px "ZCOOL XiaoWei", "PingFang SC", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText('添加选项来生成转盘吧~', cx, cy);
+                drawCenterDecoration(cx, cy, radius);
+                drawPointer(cx, cy, radius, size);
+                return;
+            }
+
+            // --- 绘制扇形 ---
+            const sectorAngle = (Math.PI * 2) / n;
+            for (let i = 0; i < n; i++) {
+                const startAngle = -Math.PI / 2 + currentRotation + i * sectorAngle;
+                const endAngle = startAngle + sectorAngle;
+                const color = palette[i % palette.length];
+
+                // 扇形
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.fillStyle = color;
+                ctx.fill();
+
+                // 扇形边框
+                ctx.beginPath();
+                ctx.moveTo(cx, cy);
+                ctx.arc(cx, cy, radius, startAngle, endAngle);
+                ctx.closePath();
+                ctx.strokeStyle = 'rgba(255,255,255,0.7)';
+                ctx.lineWidth = 2;
+                ctx.stroke();
+
+                // 文字
+                const textAngle = startAngle + sectorAngle / 2;
+                const textRadius = radius * 0.62;
+                const tx = cx + Math.cos(textAngle) * textRadius;
+                const ty = cy + Math.sin(textAngle) * textRadius;
+                const fontSize = Math.max(11, Math.min(18, Math.floor(radius / (n * 0.7))));
+                ctx.save();
+                ctx.translate(tx, ty);
+                ctx.rotate(textAngle + Math.PI / 2);
+                // 调整文字方向，让文字始终可读
+                if (textAngle > Math.PI / 2 && textAngle < Math.PI * 1.5) {
+                    ctx.rotate(Math.PI);
+                }
+                ctx.fillStyle = '#5D4E4E';
+                ctx.font = `bold ${fontSize}px "ZCOOL XiaoWei", "PingFang SC", sans-serif`;
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                const label = options[i].length > 5 ? options[i].slice(0, 5) + '…' : options[i];
+                ctx.fillText(label, 0, 0);
+                ctx.restore();
+            }
+
+            // --- 中心装饰 ---
+            drawCenterDecoration(cx, cy, radius);
+
+            // --- 指针（画在最上面） ---
+            drawPointer(cx, cy, radius, size);
+        }
+
+        function drawCenterDecoration(cx, cy, radius) {
+            const accent2 = getComputedStyle(document.documentElement).getPropertyValue('--accent2').trim();
+            const accent = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+
+            // 外环
+            const cr = radius * 0.16;
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr + 4, 0, Math.PI * 2);
+            ctx.fillStyle = 'rgba(255,255,255,0.8)';
+            ctx.fill();
+            ctx.strokeStyle = accent2;
+            ctx.lineWidth = 3;
+            ctx.stroke();
+
+            // 内圆
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr - 2, 0, Math.PI * 2);
+            const grad = ctx.createRadialGradient(cx - cr*0.3, cy - cr*0.3, cr*0.05, cx, cy, cr);
+            grad.addColorStop(0, '#FFF');
+            grad.addColorStop(1, accent);
+            ctx.fillStyle = grad;
+            ctx.fill();
+
+            // 中心小点
+            ctx.beginPath();
+            ctx.arc(cx, cy, cr * 0.25, 0, Math.PI * 2);
+            ctx.fillStyle = '#FFF';
+            ctx.fill();
+        }
+
+        function drawPointer(cx, cy, radius, size) {
+            const pointerH = size * 0.06;
+            const pointerW = size * 0.035;
+            const px = cx;
+            const py = cy - radius + 2;
+
+            // 指针阴影
+            ctx.save();
+            ctx.shadowColor = 'rgba(0,0,0,0.2)';
+            ctx.shadowBlur = 6;
+            ctx.shadowOffsetY = 2;
+
+            // 三角指针
+            ctx.beginPath();
+            ctx.moveTo(px, py - pointerH * 0.3);
+            ctx.lineTo(px - pointerW, py + pointerH * 0.65);
+            ctx.lineTo(px + pointerW, py + pointerH * 0.65);
+            ctx.closePath();
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--pointer-color').trim();
+            ctx.fill();
+            ctx.restore();
+
+            // 指针顶部小球
+            ctx.beginPath();
+            ctx.arc(px, py - pointerH * 0.35, pointerW * 0.4, 0, Math.PI * 2);
+            ctx.fillStyle = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim();
+            ctx.fill();
+        }
+
+        // ============ 旋转动画 ============
+        function spin() {
+            if (isSpinning || options.length < 2) return;
+
+            // 先请求音频上下文权限（需用户手势）
+            getAudioCtx();
+
+            isSpinning = true;
+            $btnSpin.disabled = true;
+            $btnSpin.textContent = '🌀 旋转中…';
+            setMessage('spinning');
+            lastTickSector = -1;
+
+            soundStart();
+
+            // 随机目标：至少转 5 圈 + 随机角度
+            const extraRounds = 5 + Math.floor(Math.random() * 4); // 5~8 圈
+            const randomAngle = Math.random() * Math.PI * 2;
+            const totalRotation = extraRounds * Math.PI * 2 + randomAngle;
+            const startRotation = currentRotation;
+            const targetRotation = startRotation + totalRotation;
+            const startTime = performance.now();
+            const duration = MIN_SPIN_DURATION + Math.random() * (MAX_SPIN_DURATION - MIN_SPIN_DURATION);
+
+            function animate(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1.0);
+
+                // 缓出函数 (ease-out cubic)
+                const eased = 1 - Math.pow(1 - progress, 3);
+                currentRotation = startRotation + totalRotation * eased;
+
+                // Tick 音效
+                const n = options.length;
+                const sectorAngle = (Math.PI * 2) / n;
+                // 计算指针（顶部 -π/2）当前指向哪个扇区
+                const effectiveAngle = ((-currentRotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+                const currentSector = Math.floor(effectiveAngle / sectorAngle) % n;
+                if (currentSector !== lastTickSector) {
+                    lastTickSector = currentSector;
+                    soundTick();
+                }
+
+                drawWheel();
+
+                if (progress < 1.0) {
+                    animationId = requestAnimationFrame(animate);
+                } else {
+                    // 动画结束 — 重新计算一次确保精确
+                    const finalAngle = ((-currentRotation) % (Math.PI * 2) + Math.PI * 2) % (Math.PI * 2);
+                    onSpinEnd(finalAngle, sectorAngle);
+                }
+            }
+
+            animationId = requestAnimationFrame(animate);
+        }
+
+        function onSpinEnd(normalizedAngle, sectorAngle) {
+            const winningIndex = Math.floor(normalizedAngle / sectorAngle) % options.length;
+            const winner = options[winningIndex];
+
+            isSpinning = false;
+            animationId = null;
+            $btnSpin.disabled = false;
+            $btnSpin.textContent = '🎯 再转一次！';
+            lastTickSector = -1;
+
+            // 音效
+            soundResult();
+
+            // 记录历史
+            history.unshift({ text: winner, time: Date.now() });
+            if (history.length > MAX_HISTORY) history.pop();
+            saveHistory();
+            renderHistory();
+
+            // 显示结果
+            showResult(winner);
+            setMessage('result');
+            setTimeout(() => setMessage('ready'), 3000);
+
+            drawWheel();
+        }
+
+        // ============ 结果弹窗 & 撒花 ============
+        function showResult(text) {
+            $resultText.textContent = text;
+            $modalOverlay.style.display = 'flex';
+            spawnConfetti();
+        }
+        function hideResult() {
+            $modalOverlay.style.display = 'none';
+        }
+
+        function spawnConfetti() {
+            const colors = ['#FFB3BA','#FFDFBA','#FFFFBA','#BAFFC9','#BAE1FF','#E8BAFF','#FF8BA7','#FFD700','#FF6B8A','#7BA878'];
+            const shapes = ['●', '◆', '★', '❤', '🌸', '✨', '💫', '🎀'];
+            const count = 40;
+            const fragment = document.createDocumentFragment();
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('span');
+                el.className = 'confetti';
+                el.textContent = shapes[Math.floor(Math.random() * shapes.length)];
+                el.style.left = (Math.random() * 90 + 5) + '%';
+                el.style.top = -(Math.random() * 100 + 20) + 'px';
+                el.style.fontSize = (Math.random() * 20 + 14) + 'px';
+                el.style.color = colors[Math.floor(Math.random() * colors.length)];
+                el.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                el.style.animationDelay = Math.random() * 0.8 + 's';
+                fragment.appendChild(el);
+            }
+            document.body.appendChild(fragment);
+
+            // 清理
+            setTimeout(() => {
+                document.querySelectorAll('.confetti').forEach(el => el.remove());
+            }, 4000);
+        }
+
+        // ============ 历史记录 ============
+        function renderHistory() {
+            $historyList.innerHTML = '';
+            if (history.length === 0) {
+                $historyList.innerHTML = '<span class="history-empty">还没有转过呢~</span>';
+                $btnClearHistory.style.display = 'none';
+            } else {
+                history.forEach(h => {
+                    const span = document.createElement('span');
+                    span.className = 'history-item';
+                    span.textContent = h.text;
+                    $historyList.appendChild(span);
+                });
+                $btnClearHistory.style.display = 'inline-block';
+            }
+        }
+        function clearHistory() {
+            history = [];
+            saveHistory();
+            renderHistory();
+        }
+
+        // ============ 事件绑定 ============
+        $btnAdd.addEventListener('click', () => {
+            const text = $optionInput.value;
+            addOption(text);
+            $optionInput.value = '';
+            $optionInput.focus();
+        });
+        $optionInput.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                const text = $optionInput.value;
+                addOption(text);
+                $optionInput.value = '';
+            }
+        });
+        $optionInput.addEventListener('input', () => {
+            if ($optionInput.value.trim()) {
+                setMessage('typing');
+            }
+        });
+        $btnSpin.addEventListener('click', spin);
+        $btnCloseModal.addEventListener('click', hideResult);
+        $modalOverlay.addEventListener('click', (e) => {
+            if (e.target === $modalOverlay) hideResult();
+        });
+        $btnClearHistory.addEventListener('click', clearHistory);
+        $btnReset.addEventListener('click', resetAllOptions);
+
+        // 键盘空格也可以转动
+        document.addEventListener('keydown', (e) => {
+            if (e.code === 'Space' && !isSpinning && options.length >= 2) {
+                e.preventDefault();
+                spin();
+            }
+        });
+
+        // 窗口大小变化时重绘
+        let resizeTimeout;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimeout);
+            resizeTimeout = setTimeout(() => { if (!isSpinning) drawWheel(); }, 200);
+        });
+
+        // ============ 初始化 ============
+        function init() {
+            options = loadOptions();
+            currentTheme = loadTheme();
+            history = loadHistory();
+
+            applyTheme(currentTheme);
+            renderOptions();
+            renderHistory();
+            renderThemeButtons();
+
+            if (options.length >= 2) {
+                setMessage('ready');
+                $btnSpin.disabled = false;
+            } else if (options.length === 0) {
+                setMessage('empty');
+            } else {
+                setMessage('too_few');
+            }
+
+            // 初始绘制（字体加载完成后重绘）
+            setTimeout(drawWheel, 100);
+            if (document.fonts && document.fonts.ready) {
+                document.fonts.ready.then(() => {
+                    if (!isSpinning) drawWheel();
+                });
+            }
+        }
+
+        init();
+        console.log('🎡 Do Your Choice 已就绪！');
+        console.log('💡 提示：按空格键也可以转动转盘哦~');
+    })();
+    </script>
+</body>
+</html>
